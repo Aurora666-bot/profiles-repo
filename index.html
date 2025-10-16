@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户档案展示</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .user-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .user-header {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .user-info {
+            margin: 8px 0;
+        }
+        .preferences, .address {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .loading {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            font-size: 16px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 添加标题和用户容器 -->
+    <h1>用户档案列表</h1>
+    <div id="user-container">
+        <div class="loading">正在加载用户数据...</div>
+    </div>
+
+    <script>
+        fetch('userProfiles.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Fetch error: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(json => {
+                displayUsers(json.users);
+            })
+            .catch(err => {
+                console.error('Fetch error: ' + err.message);
+                displayError('加载用户数据失败: ' + err.message);
+            });
+
+        function displayUsers(users) {
+            const container = document.getElementById('user-container');
+            container.innerHTML = ''; 
+            
+            users.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                
+                userCard.innerHTML = `
+                    <h2 class="user-header">${user.firstName} ${user.lastName}</h2>
+                    <div class="user-info"><strong>邮箱:</strong> ${user.email}</div>
+                    <div class="user-info"><strong>出生日期:</strong> ${user.dateOfBirth}</div>
+                    
+                    <div class="address">
+                        <h3>地址信息</h3>
+                        <div class="user-info"><strong>街道:</strong> ${user.address.street}</div>
+                        <div class="user-info"><strong>城市:</strong> ${user.address.city}</div>
+                        <div class="user-info"><strong>州/省:</strong> ${user.address.state}</div>
+                        <div class="user-info"><strong>邮编:</strong> ${user.address.zipCode}</div>
+                    </div>
+                    
+                    <div class="preferences">
+                        <h3>偏好设置</h3>
+                        <div class="user-info"><strong>项目:</strong> ${user.preferences.project}</div>
+                        <div class="user-info"><strong>订阅:</strong> ${user.preferences.subscription ? '已订阅' : '未订阅'}</div>
+                    </div>
+                `;
+                
+                container.appendChild(userCard);
+            });
+        }
+
+        function displayError(message) {
+            const container = document.getElementById('user-container');
+            container.innerHTML = `<div class="error">${message}</div>`;
+        }
+    </script>
+</body>
+</html>

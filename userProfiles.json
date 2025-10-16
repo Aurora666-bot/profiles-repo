@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "firstName": "Zhang",
+      "lastName": "Xue",
+      "email": "66666@qq.com",
+      "dateOfBirth": "2004-12-21",
+      "address": {
+        "street": "幸福街",
+        "city": "邯郸",
+        "state": "中国",
+        "zipCode": "668899"
+      },
+      "preferences": {
+        "project": "badminton",
+        "subscription": true
+      }
+    },
+    {
+      "firstName": "Zhang",
+      "lastName": "Zhanhe",
+      "email": "12345@jj.com",
+      "dateOfBirth": "2004-12-30",
+      "address": {
+        "street": "健康街",
+        "city": "保定",
+        "state": "中国",
+        "zipCode": "118899"
+      },
+      "preferences": {
+        "project": "Ping Pong",  
+        "subscription": false
+      }
+    },
+    {
+      "firstName": "Li",
+      "lastName": "Ming",
+      "email": "224466@ee.com",
+      "dateOfBirth": "2004-10-14",
+      "address": {
+        "street": "快乐街",
+        "city": "哈哈城",
+        "state": "美国",
+        "zipCode": "224400"
+      },
+      "preferences": {
+        "project": "English",
+        "subscription": true
+      }
+    }
+  ]
+}
